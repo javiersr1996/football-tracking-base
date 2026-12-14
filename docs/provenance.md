@@ -124,7 +124,7 @@ checks (`frames.is_detected`, `frames_attacking.attack_sign`) that `schema.yml` 
 | `src/ftbase/formats/__init__.py` | `pipeline/src/tracklab/formats/__init__.py` | `686508a` | copiado | 2 | 6 |
 | `src/ftbase/formats/csvschema.py` | `pipeline/src/tracklab/formats/csvschema.py` | `686508a` | copiado | 191 | 2 |
 | `src/ftbase/ingest/__init__.py` | `pipeline/src/tracklab/ingest/__init__.py` | `686508a` | copiado | 0 | 3 |
-| `src/ftbase/ingest/fetch.py` | `pipeline/src/tracklab/ingest/fetch.py` | `686508a` | reescrito | 142 | 53 |
+| `src/ftbase/ingest/fetch.py` | `pipeline/src/tracklab/ingest/fetch.py` | `686508a` | reescrito | 142 | 57 |
 | `src/ftbase/ingest/lfs.py` | `pipeline/src/tracklab/ingest/lfs.py` | `686508a` | copiado | 36 | 2 |
 | `src/ftbase/ingest/local.py` | `pipeline/src/tracklab/ingest/local.py` | `686508a` | reescrito | 47 | 28 |
 | `src/ftbase/ingest/manifest.py` | `pipeline/src/tracklab/ingest/manifest.py` | `686508a` | copiado | 84 | 6 |
@@ -140,7 +140,7 @@ checks (`frames.is_detected`, `frames_attacking.attack_sign`) that `schema.yml` 
 | `tests/unit/test_bronze_football_tracking.py` | `pipeline/tests/unit/test_bronze_football_tracking.py` | `686508a` | copiado | 332 | 15 |
 | `tests/unit/test_frozen_schemas.py` | `pipeline/tests/unit/test_frozen_schemas.py` | `686508a` | reescrito | 74 | 38 |
 | `tests/unit/test_ingest.py` | `pipeline/tests/unit/test_ingest.py` | `686508a` | reescrito | 209 | 226 |
-| `tests/unit/test_fetch_token.py` | - | - | nuevo | 0 | 116 |
+| `tests/unit/test_fetch_token.py` | - | - | nuevo | 0 | 129 |
 | `src/ftbase/ingest/select.py` | - | - | nuevo | 0 | 24 |
 | `src/ftbase/cli.py` | `pipeline/src/tracklab/cli.py` (not in the import commit) | `686508a` | reescrito | 106 | 167 |
 | `tests/unit/manifest_helper.py` | `pipeline/src/tracklab/ingest/manifest.py` | `686508a` | copiado | 11 | 7 |

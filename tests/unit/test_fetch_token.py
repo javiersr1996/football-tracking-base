@@ -114,3 +114,16 @@ def test_token_is_dropped_on_a_redirect_to_a_non_github_host(token: None, tmp_pa
 
     fetch(httpx.MockTransport(handler), tmp_path / "x.json")
     assert server.seen == [("cdn.example.org", False)]
+
+
+def test_the_warning_appears_once_per_client_and_every_download_succeeds(
+    token: None, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    server = Server(rejected=404)
+    with make_client(httpx.MockTransport(server)) as client:
+        for n in range(3):
+            download_verified(client, RAW, tmp_path / f"x{n}.json", ENTRY)
+    assert all((tmp_path / f"x{n}.json").read_bytes() == BODY for n in range(3))
+    assert len(server.seen) == 6  # each download still tries the token, then goes without
+    err = capsys.readouterr().err
+    assert err.count("GITHUB_TOKEN was rejected") == 1

@@ -1,7 +1,7 @@
 # Rewritten from tracklab@686508a: pipeline/src/tracklab/ingest/fetch.py
 # Changes: removed freeze, the GitHub tree API and everything HuggingFace; User-Agent renamed;
 # added --match (select_match) and the match_id/manifest_files fields of Receipt; a GITHUB_TOKEN
-# that GitHub rejects is dropped for one retry (_open).
+# that GitHub rejects is dropped for one retry (_open), warned once per client.
 """HTTP side of ingest: streaming downloads hashed on the fly and the driver
 behind ``ftbase ingest``.
 
@@ -20,6 +20,7 @@ from contextlib import closing
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from pathlib import Path
+from weakref import WeakSet
 
 import httpx
 
@@ -31,6 +32,7 @@ RECEIPT_NAME = "_receipt.json"
 ATTEMPTS = 3  # per file, on transport errors only
 
 Log = Callable[[str], None]
+_WARNED: WeakSet[httpx.Client] = WeakSet()  # clients that already told about a rejected token
 
 
 class IntegrityError(Exception):
@@ -68,11 +70,13 @@ def _open(client: httpx.Client, url: str) -> httpx.Response:
     response = client.send(client.build_request("GET", url), stream=True)
     if response.status_code in (401, 403, 404) and "Authorization" in response.request.headers:
         response.close()
-        print(
-            f"warning: GITHUB_TOKEN was rejected ({response.status_code} for {url}); "
-            "the download went on without it",
-            file=sys.stderr,
-        )
+        if client not in _WARNED:
+            _WARNED.add(client)
+            print(
+                f"warning: GITHUB_TOKEN was rejected ({response.status_code} for {url}); "
+                "the downloads go on without it",
+                file=sys.stderr,
+            )
         request = client.build_request("GET", url)
         request.headers.pop("Authorization", None)
         response = client.send(request, stream=True)

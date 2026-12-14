@@ -9,7 +9,7 @@
         "pipeline/src/tracklab/__init__.py"
       ],
       "path": "src/ftbase/__init__.py",
-      "sha256": "e9b77d31a43123b35a236629c418e7df05337428d0b1533db9ef855bf7506cbc",
+      "sha256": "a9e73fc1731cf3f0dae76b27ff9c8141a259eadbc795eaf7998e572d6f1ee2c1",
       "state": "copiado"
     },
     {
@@ -168,14 +168,14 @@
     },
     {
       "commit": "686508a",
-      "lines_changed": 53,
+      "lines_changed": 57,
       "lines_copied": 142,
-      "lines_total": 195,
+      "lines_total": 199,
       "origins": [
         "pipeline/src/tracklab/ingest/fetch.py"
       ],
       "path": "src/ftbase/ingest/fetch.py",
-      "sha256": "d7f10e06b7048e2d88ca23bcd57dd0ba139b7aeb7381e5208deb792aafbb1994",
+      "sha256": "56508a3f256ea54c3b42a05f8215e5eda693e64ea63d59ec5c2460471855ed28",
       "state": "reescrito"
     },
     {
@@ -668,12 +668,12 @@
     },
     {
       "commit": "",
-      "lines_changed": 116,
+      "lines_changed": 129,
       "lines_copied": 0,
-      "lines_total": 116,
+      "lines_total": 129,
       "origins": [],
       "path": "tests/unit/test_fetch_token.py",
-      "sha256": "e800a7871629170c47de798bb7147cae6b6b004684cf5cbcd0b44175c6cb89de",
+      "sha256": "9cf4b3a22ea41e66d424ee26a8b046954449eeb540f4df98508e2b27b18b3656",
       "state": "nuevo"
     },
     {
@@ -752,15 +752,15 @@
     },
     "nuevo": {
       "files": 14,
-      "lines_changed": 2510,
+      "lines_changed": 2523,
       "lines_copied": 0,
-      "lines_total": 2510
+      "lines_total": 2523
     },
     "reescrito": {
       "files": 18,
-      "lines_changed": 1156,
+      "lines_changed": 1160,
       "lines_copied": 1345,
-      "lines_total": 2501
+      "lines_total": 2505
     }
   }
 }

@@ -6,7 +6,7 @@ phases of play). It was extracted in October 2026 from tracklab, the author's pr
 written new. It keeps the provider's `is_detected` flag for every tracked object (the provider's
 tracking files are named `*_tracking_extrapolated.jsonl`) and does no analysis of it.
 
-**Status: v0.1.1.** Five subcommands: `ingest`, `bronze`, `silver`, `fixtures` and `provenance`.
+**Status: v0.1.2.** Five subcommands: `ingest`, `bronze`, `silver`, `fixtures` and `provenance`.
 
 ## Install
 
