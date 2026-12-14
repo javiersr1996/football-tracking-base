@@ -1,6 +1,7 @@
 # Rewritten from tracklab@686508a: pipeline/src/tracklab/ingest/fetch.py
 # Changes: removed freeze, the GitHub tree API and everything HuggingFace; User-Agent renamed;
-# added --match (select_match) and the match_id/manifest_files fields of Receipt.
+# added --match (select_match) and the match_id/manifest_files fields of Receipt; a GITHUB_TOKEN
+# that GitHub rejects is dropped for one retry (_open).
 """HTTP side of ingest: streaming downloads hashed on the fly and the driver
 behind ``ftbase ingest``.
 
@@ -13,7 +14,9 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import sys
 from collections.abc import Callable
+from contextlib import closing
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -56,6 +59,26 @@ def make_client(transport: httpx.BaseTransport | None = None) -> httpx.Client:
     )
 
 
+def _open(client: httpx.Client, url: str) -> httpx.Response:
+    """Streaming GET. If GITHUB_TOKEN made GitHub answer 401/403/404, go on without it.
+
+    The data is public, so the token is only a convenience; an expired or restricted one
+    (a Codespace token, say) must not turn into a 404.
+    """
+    response = client.send(client.build_request("GET", url), stream=True)
+    if response.status_code in (401, 403, 404) and "Authorization" in response.request.headers:
+        response.close()
+        print(
+            f"warning: GITHUB_TOKEN was rejected ({response.status_code} for {url}); "
+            "the download went on without it",
+            file=sys.stderr,
+        )
+        request = client.build_request("GET", url)
+        request.headers.pop("Authorization", None)
+        response = client.send(request, stream=True)
+    return response
+
+
 def download_verified(client: httpx.Client, url: str, dest: Path, entry: FileEntry) -> None:
     """Stream ``url`` into ``dest``, hashing on the fly. ``dest`` appears only if it matches."""
     part = dest.with_name(dest.name + ".part")
@@ -63,7 +86,7 @@ def download_verified(client: httpx.Client, url: str, dest: Path, entry: FileEnt
     digest = hashlib.sha256()
     size = 0
     try:
-        with client.stream("GET", url) as response, part.open("wb") as out:
+        with closing(_open(client, url)) as response, part.open("wb") as out:
             response.raise_for_status()
             for chunk in response.iter_bytes(CHUNK_BYTES):
                 digest.update(chunk)

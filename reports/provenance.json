@@ -2,14 +2,14 @@
   "files": [
     {
       "commit": "686508a",
-      "lines_changed": 3,
-      "lines_copied": 2,
+      "lines_changed": 4,
+      "lines_copied": 1,
       "lines_total": 5,
       "origins": [
         "pipeline/src/tracklab/__init__.py"
       ],
       "path": "src/ftbase/__init__.py",
-      "sha256": "4c2f9d39ad04950446759264bdd0b2e98878988bc653ec9f4fc606fab6bb7f40",
+      "sha256": "e9b77d31a43123b35a236629c418e7df05337428d0b1533db9ef855bf7506cbc",
       "state": "copiado"
     },
     {
@@ -168,14 +168,14 @@
     },
     {
       "commit": "686508a",
-      "lines_changed": 32,
-      "lines_copied": 140,
-      "lines_total": 172,
+      "lines_changed": 53,
+      "lines_copied": 142,
+      "lines_total": 195,
       "origins": [
         "pipeline/src/tracklab/ingest/fetch.py"
       ],
       "path": "src/ftbase/ingest/fetch.py",
-      "sha256": "aa00fe32e6f6dffa2d068d4f65a10aaa30a4bd6309c91aed3521186e1f3bff6b",
+      "sha256": "d7f10e06b7048e2d88ca23bcd57dd0ba139b7aeb7381e5208deb792aafbb1994",
       "state": "reescrito"
     },
     {
@@ -668,6 +668,16 @@
     },
     {
       "commit": "",
+      "lines_changed": 116,
+      "lines_copied": 0,
+      "lines_total": 116,
+      "origins": [],
+      "path": "tests/unit/test_fetch_token.py",
+      "sha256": "e800a7871629170c47de798bb7147cae6b6b004684cf5cbcd0b44175c6cb89de",
+      "state": "nuevo"
+    },
+    {
+      "commit": "",
       "lines_changed": 297,
       "lines_copied": 0,
       "lines_total": 297,
@@ -736,21 +746,21 @@
   "summary": {
     "copiado": {
       "files": 32,
-      "lines_changed": 303,
-      "lines_copied": 5387,
+      "lines_changed": 304,
+      "lines_copied": 5386,
       "lines_total": 5690
     },
     "nuevo": {
-      "files": 13,
-      "lines_changed": 2394,
+      "files": 14,
+      "lines_changed": 2510,
       "lines_copied": 0,
-      "lines_total": 2394
+      "lines_total": 2510
     },
     "reescrito": {
       "files": 18,
-      "lines_changed": 1135,
-      "lines_copied": 1343,
-      "lines_total": 2478
+      "lines_changed": 1156,
+      "lines_copied": 1345,
+      "lines_total": 2501
     }
   }
 }
